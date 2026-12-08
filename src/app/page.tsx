@@ -6,6 +6,45 @@ const DARK = "#0A0F1E";
 const DARK2 = "#141C33";
 const GOLD = "#F59E0B";
 
+function ServiceMark() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="service-mark">
+      <path d="M14.8 6.2a5.1 5.1 0 0 0-6.6 6.6l-5 5a2 2 0 0 0 2.8 2.8l5-5a5.1 5.1 0 0 0 6.6-6.6l-3 3-2.8-2.8 3-3Z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="m17.2 14.8 3.1 3.1a1.8 1.8 0 0 1-2.5 2.5l-3.1-3.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ServiceIcon({ name }: { name: string }) {
+  const icons: Record<string, JSX.Element> = {
+    "Phone Repair": <><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></>,
+    Electrical: <path d="m13 2-3 8h7l-6 12 2-9H6l7-11Z" />,
+    Plumbing: <path d="M12 22a7 7 0 0 0 7-7c0-3.5-4.5-9-6.1-11a1.2 1.2 0 0 0-1.8 0C9.5 6 5 11.5 5 15a7 7 0 0 0 7 7Z" />,
+    "Car Mechanic": <><path d="m5 17-1 3v1h16v-1l-1-3"/><path d="m5 17 1.5-6h11L19 17"/><path d="M7 11l1.5-4h7L17 11"/><path d="M4 17h16M7 20h.01M17 20h.01"/></>,
+    "Appliance Repair": <><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M15 6v1M15 14v2"/></>,
+    Carpentry: <><path d="m14 6 4 4"/><path d="m17 3 4 4-3 3-4-4 3-3Z"/><path d="m3 21 10-10"/><path d="m5 19 2 2"/></>,
+  };
+
+  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="service-mark">{icons[name]}</svg>;
+}
+
+function Icon({ name }: { name: "arrow" | "down" | "star" | "pin" | "search" | "chevronLeft" | "chevronRight" | "plus" | "info" | "tools" | "compare" }) {
+  const paths = {
+    arrow: <path d="M5 19 19 5M7 5h12v12" />,
+    down: <path d="M12 4v16m0 0 7-7m-7 7-7-7" />,
+    star: <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" />,
+    pin: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
+    search: <><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></>,
+    chevronLeft: <path d="m15 18-6-6 6-6" />,
+    chevronRight: <path d="m9 18 6-6-6-6" />,
+    plus: <path d="M12 5v14m-7-7h14" />,
+    info: <><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></>,
+    tools: <><path d="M14.8 6.2a5.1 5.1 0 0 0-6.6 6.6l-5 5a2 2 0 0 0 2.8 2.8l5-5a5.1 5.1 0 0 0 6.6-6.6l-3 3-2.8-2.8 3-3Z"/><path d="m17.2 14.8 3.1 3.1a1.8 1.8 0 0 1-2.5 2.5l-3.1-3.1"/></>,
+    compare: <><path d="M4 7h15m0 0-4-4m4 4-4 4M20 17H5m0 0 4-4m-4 4 4 4"/></>,
+  };
+  return <svg className="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
+}
+
 export default function Home() {
   const [open, setOpen] = useState<string>("Phone Repair");
   const [search, setSearch] = useState("");
@@ -18,86 +57,29 @@ export default function Home() {
       { name: "Davie Jonah", area: "Blantyre, Limbe", rating: "5.0", phone: "0888771254", desc: "Screen, Battery, Charging Port, Software / Unlock" },
       { name: "Victor Willy", area: "Blantyre, Limbe", rating: "4.9", phone: "0880992554", desc: "Screen, Battery, Charging Port, Software" },
       { name: "Rhodrick Benjamin", area: "Blantyre, Limbe", rating: "4.8", phone: "0882060741", desc: "Screen, Battery, Software, Unlock" },
-      { name: "Chifundo Banda", area: "Lilongwe, Area 18", rating: "4.8", phone: "0999123456", desc: "Screen, Battery, Software, Water Damage" },
-      { name: "Mphatso Phiri", area: "Mzuzu, Chibavi", rating: "4.7", phone: "0882345678", desc: "iPhone, Samsung, Tecno, Infinix - Screen & Battery" },
-      { name: "Grace Mussa", area: "Zomba, Namihema", rating: "4.9", phone: "0993456789", desc: "Charging Port, Software, Unlock, Battery" },
-      { name: "Yamikani Nkhoma", area: "Mangochi, Mangochi Town", rating: "4.6", phone: "0884567890", desc: "Screen, Battery, Software" },
-      { name: "Tadala Chirwa", area: "Karonga, Karonga Town", rating: "4.8", phone: "0995678901", desc: "All phones - Screen, Battery, Charging Port" },
-      { name: "Blessings Kasiya", area: "Salima, Salima Town", rating: "4.7", phone: "0886789012", desc: "Screen, Battery, Software" },
-      { name: "Chimwemwe Mphande", area: "Dedza, Dedza Boma", rating: "4.6", phone: "0997890123", desc: "Screen, Charging Port, Unlock" },
-      { name: "Madalitso Chisale", area: "Thyolo, Thyolo Boma", rating: "4.8", phone: "0888901234", desc: "Battery, Screen, Water Damage" },
-      { name: "Fatsani Ngoma", area: "Chikwawa, Ngabu", rating: "4.7", phone: "0999012345", desc: "Screen, Battery, Software" },
-      { name: "Wongani Mvula", area: "Mzimba, Mzimba Boma", rating: "4.9", phone: "0880123456", desc: "All phones - Screen, Battery, Charging Port" },
-      { name: "Thokozani Banda", area: "Kasungu, Kasungu Town", rating: "4.6", phone: "0991234568", desc: "Screen, Software, Unlock" },
+      { name: "Mike Mitambo", area: "Blantyre, Limbe", rating: "4.6", phone: "0991234568", desc: "Screen, Software, Unlock" },
     ]},
     { name: "Electrical", techs: [
       { name: "Joseph Kaunda", area: "Blantyre, Soche", rating: "4.9", phone: "0881112233", desc: "House Wiring, Fittings, Power Backup" },
       { name: "Blessings Mvula", area: "Lilongwe, Area 47", rating: "4.7", phone: "0992223344", desc: "Wiring, Sockets, Lights, DB Board" },
-      { name: "Peter Gondwe", area: "Mzuzu, Mzuzu City", rating: "4.8", phone: "0883334455", desc: "House Wiring, Solar Installation" },
-      { name: "Aisha Patel", area: "Zomba, Mulunguzi", rating: "4.6", phone: "0994445566", desc: "Electrical Repair, Installation" },
-      { name: "Daniel Chikondi", area: "Thyolo, Thyolo Boma", rating: "4.7", phone: "0885556677", desc: "Wiring, Fittings, Generator" },
-      { name: "Esther Kumwenda", area: "Salima, Salima Town", rating: "4.9", phone: "0996667788", desc: "House Wiring, Solar, Lights" },
-      { name: "Moses Chiwale", area: "Mangochi, Monkey Bay", rating: "4.6", phone: "0887778890", desc: "Wiring, Solar, Fittings" },
-      { name: "Ruth Kamanga", area: "Karonga, Chilumba", rating: "4.8", phone: "0998889901", desc: "House Wiring, Repair" },
-      { name: "Isaac Mbewe", area: "Dedza, Golomoti", rating: "4.5", phone: "0889990012", desc: "Wiring, DB Board, Lights" },
-      { name: "Chifundo Zgambo", area: "Mzimba, Ekwendeni", rating: "4.7", phone: "0990001123", desc: "Solar, Wiring, Installation" },
-      { name: "Gift Nkhoma", area: "Kasungu, Kasungu Town", rating: "4.8", phone: "0881122336", desc: "House Wiring, Fittings" },
       { name: "Sarah Mphatso", area: "Ntcheu, Ntcheu Boma", rating: "4.6", phone: "0992233447", desc: "Wiring, Lights, Sockets" },
     ]},
     { name: "Plumbing", techs: [
       { name: "Moses Nyirenda", area: "Blantyre, Naperi", rating: "4.8", phone: "0887778899", desc: "Leaking Pipes, Taps, Toilets, Tanks" },
       { name: "Ruth Mphande", area: "Lilongwe, Area 3", rating: "4.7", phone: "0998889900", desc: "Bathroom, Kitchen, Water Tanks" },
-      { name: "Isaac Tembo", area: "Mzuzu, Chiputula", rating: "4.6", phone: "0889990011", desc: "Pipes, Geyser, Toilet Repair" },
-      { name: "Chimwemwe Zulu", area: "Zomba, Chingale", rating: "4.9", phone: "0990001122", desc: "Leaks, Installation, Drainage" },
-      { name: "Samuel Mbewe", area: "Dedza, Dedza Boma", rating: "4.5", phone: "0881122334", desc: "Plumbing Installation, Repair" },
-      { name: "Fatsani Kamanga", area: "Chikwawa, Ngabu", rating: "4.8", phone: "0992233445", desc: "Taps, Pipes, Tanks, Toilets" },
-      { name: "Patrick Phiri", area: "Mangochi, Mangochi Town", rating: "4.7", phone: "0883344558", desc: "Pipes, Tanks, Toilets" },
-      { name: "Grace Chisale", area: "Karonga, Karonga Town", rating: "4.6", phone: "0994455669", desc: "Leaks, Bathroom, Kitchen" },
-      { name: "Daniel Mvula", area: "Salima, Senga Bay", rating: "4.8", phone: "0885566780", desc: "Taps, Pipes, Tanks" },
-      { name: "Esther Banda", area: "Mzimba, Mzimba Boma", rating: "4.7", phone: "0996677891", desc: "Plumbing, Drainage" },
-      { name: "Kelvin Mhango", area: "Thyolo, Luchenza", rating: "4.6", phone: "0887788902", desc: "Toilets, Pipes, Tanks" },
       { name: "Mercy Zgambo", area: "Kasungu, Kasungu Town", rating: "4.9", phone: "0998899013", desc: "Installation, Leaks, Tanks" },
     ]},
     { name: "Car Mechanic", techs: [
-      { name: "Bright Msiska", area: "Blantyre, Chichiri", rating: "4.9", phone: "0883344556", desc: "Engine, Brakes, Service, Suspension" },
+      { name: "Shakil Latif", area: "Blantyre, Limbe", rating: "4.9", phone: "0885996666", desc: "Engine, Brakes, Service, Suspension" },
       { name: "Kelvin Chisale", area: "Lilongwe, Biwi", rating: "4.7", phone: "0994455667", desc: "Diagnostics, Engine, Gearbox" },
-      { name: "Patrick Mhango", area: "Mzuzu, Katoto", rating: "4.8", phone: "0885566778", desc: "Service, Brakes, Clutch" },
-      { name: "Limbani Kachere", area: "Zomba, Mponda", rating: "4.6", phone: "0996677889", desc: "Engine Repair, Service" },
-      { name: "Wongani Banda", area: "Mangochi, Monkey Bay", rating: "4.7", phone: "0887788990", desc: "Car Service, Tyres, Brakes" },
-      { name: "Dalitso Moyo", area: "Karonga, Chilumba", rating: "4.8", phone: "0998899001", desc: "Diagnostics, Engine, Electrical" },
-      { name: "Felix Chirwa", area: "Salima, Salima Town", rating: "4.6", phone: "0889900114", desc: "Service, Brakes, Engine" },
-      { name: "Mphatso Mvula", area: "Dedza, Dedza Boma", rating: "4.7", phone: "0990011225", desc: "Engine, Gearbox, Service" },
-      { name: "Chimwemwe Banda", area: "Thyolo, Thyolo Boma", rating: "4.8", phone: "0881122337", desc: "Brakes, Service, Suspension" },
-      { name: "Gift Chikondi", area: "Chikwawa, Chikwawa Boma", rating: "4.5", phone: "0992233448", desc: "Engine, Diagnostics" },
-      { name: "Joseph Mphande", area: "Mzimba, Ekwendeni", rating: "4.7", phone: "0883344559", desc: "Service, Engine, Clutch" },
       { name: "Hope Nkhoma", area: "Kasungu, Kasungu Town", rating: "4.9", phone: "0994455670", desc: "Diagnostics, Service, Brakes" },
     ]},
     { name: "Appliance Repair", techs: [
       { name: "Felix Mvula", area: "Blantyre, Manja", rating: "4.7", phone: "0889900112", desc: "Fridge, Freezer, Washing Machine" },
-      { name: "Mercy Nkhoma", area: "Lilongwe, Area 25", rating: "4.8", phone: "0990011223", desc: "Fridge, Cooker, TV Repair" },
-      { name: "George Phiri", area: "Mzuzu, Zolozolo", rating: "4.6", phone: "0881122335", desc: "Fridge, Microwave, Fan" },
-      { name: "Hope Chiwanda", area: "Zomba, Thondwe", rating: "4.9", phone: "0992233446", desc: "Fridge, Washing Machine, Cooker" },
-      { name: "Gift Malunga", area: "Thyolo, Luchenza", rating: "4.5", phone: "0883344557", desc: "TV, Fridge, Sound System" },
-      { name: "Thandiwe Mzimu", area: "Salima, Senga Bay", rating: "4.8", phone: "0994455668", desc: "Fridge, Freezer, Washing Machine" },
-      { name: "Blessings Chirwa", area: "Mangochi, Mangochi Town", rating: "4.7", phone: "0885566770", desc: "Fridge, TV, Cooker" },
-      { name: "Chifundo Mbewe", area: "Karonga, Karonga Town", rating: "4.6", phone: "0996677881", desc: "Fridge, Washing Machine" },
-      { name: "Peter Banda", area: "Dedza, Dedza Boma", rating: "4.8", phone: "0887788992", desc: "Fridge, Freezer, Fan" },
-      { name: "Ruth Chikondi", area: "Mzimba, Mzimba Boma", rating: "4.7", phone: "0998899003", desc: "TV, Fridge, Cooker" },
-      { name: "Samuel Phiri", area: "Kasungu, Kasungu Town", rating: "4.6", phone: "0889900115", desc: "Fridge, Washing Machine, Microwave" },
       { name: "Esther Mvula", area: "Ntcheu, Ntcheu Boma", rating: "4.9", phone: "0990011226", desc: "Fridge, Cooker, TV" },
     ]},
     { name: "Carpentry", techs: [
       { name: "Stanley Mkandawire", area: "Blantyre, Chilomoni", rating: "4.8", phone: "0885566779", desc: "Doors, Tables, Chairs, Wardrobes" },
-      { name: "Emmanuel Kalua", area: "Lilongwe, Kawale", rating: "4.7", phone: "0996677880", desc: "Furniture, Roofing, Doors" },
-      { name: "James Zgambo", area: "Mzuzu, Ekwendeni", rating: "4.9", phone: "0887788991", desc: "Tables, Beds, Wardrobes" },
-      { name: "Lucy Mbewe", area: "Zomba, Domasi", rating: "4.6", phone: "0998899002", desc: "Furniture Repair, Kitchen Cabinets" },
-      { name: "Victor Chiwale", area: "Dedza, Golomoti", rating: "4.7", phone: "0889900113", desc: "Doors, Windows, Furniture" },
-      { name: "Zione Mphatso", area: "Chikwawa, Chikwawa Boma", rating: "4.8", phone: "0990011224", desc: "Beds, Tables, Wardrobes, Doors" },
-      { name: "Moses Banda", area: "Mangochi, Monkey Bay", rating: "4.6", phone: "0881122338", desc: "Tables, Chairs, Beds" },
-      { name: "Grace Phiri", area: "Karonga, Chilumba", rating: "4.7", phone: "0992233449", desc: "Wardrobes, Doors, Tables" },
-      { name: "Daniel Mphande", area: "Salima, Salima Town", rating: "4.8", phone: "0883344560", desc: "Furniture, Doors, Roofing" },
-      { name: "Chimwemwe Kalua", area: "Mzimba, Mzimba Boma", rating: "4.7", phone: "0994455671", desc: "Beds, Tables, Wardrobes" },
-      { name: "Peter Mvula", area: "Thyolo, Thyolo Boma", rating: "4.6", phone: "0885566782", desc: "Doors, Windows, Furniture" },
       { name: "Hope Banda", area: "Kasungu, Kasungu Town", rating: "4.9", phone: "0996677893", desc: "Kitchen Cabinets, Tables, Beds" },
     ]},
   ];
@@ -122,103 +104,96 @@ export default function Home() {
   };
 
   return (
-    <main style={{ fontFamily: "Arial, sans-serif", background: DARK, color: "white", minHeight: "100vh", margin: 0 }}>
-      <header style={{ background: DARK, padding: "14px 20px", display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #1E293B", maxWidth: 1200, margin: "0 auto" }}>
-        <strong style={{ fontSize: 22, color: "white" }}>FixIt Malawi</strong>
-        <div style={{ display: "flex", gap: 16, fontSize: 14, alignItems: "center" }}>
-          <span>Find Technicians</span><span>How it works</span>
-          <span style={{ background: GOLD, color: DARK, padding: "8px 14px", borderRadius: 10, fontWeight: "bold" }}>Join as Technician</span>
-        </div>
+    <main className="site-shell">
+      <header className="topbar">
+        <a className="brand" href="#" aria-label="FixIt Malawi home"><span className="brand-mark"><ServiceMark /></span><span>FixIt <b>Malawi</b></span></a>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          <a href="#services">Services</a><a href="#why-fixit">Why FixIt</a><a href="#how-it-works">How it works</a><a href="#faq">FAQs</a>
+        </nav>
+        <a className="button button-dark nav-cta" href="#join-provider">List your service <Icon name="arrow" /></a>
+        <details className="mobile-nav">
+          <summary aria-label="Open navigation"><span></span><span></span></summary>
+          <nav aria-label="Mobile navigation"><a href="#services">Find a service</a><a href="#why-fixit">Why FixIt</a><a href="#how-it-works">How it works</a><a href="#faq">FAQs</a><a href="#join-provider">Join as a provider</a></nav>
+        </details>
       </header>
 
-      <div style={{ background: `linear-gradient(135deg, ${DARK}, ${DARK2})`, color: "white", padding: "50px 20px", textAlign: "center", borderBottom: `1px solid #1E293B` }}>
-        <h1 style={{ fontSize: 38, margin: 0 }}>Find a Trusted Technician in Malawi</h1>
-        <p style={{ opacity: 0.85, fontSize: 16 }}>Connect with verified plumbers, electricians, mechanics and phone repair experts near you.</p>
-        <div style={{ background: "white", maxWidth: 700, margin: "22px auto", padding: 6, borderRadius: 14, display: "flex", gap: 6, boxShadow: "0 10px 30px rgba(0,0,0,0.4)" }}>
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search: Phone Repair, Davie, Screen, Fridge..." style={{ flex: 2, border: "none", outline: "none", padding: 12, color: "#111", fontSize: 15, background: "white" }} />
-          <select value={location} onChange={(e) => setLocation(e.target.value)} style={{ flex: 1, border: "none", outline: "none", padding: 12, color: "#111", fontSize: 15, background: "white", cursor: "pointer" }}>
-            {DISTRICTS.map((d) => <option key={d} value={d}>{d}</option>)}
-          </select>
-          <button style={{ background: GOLD, color: DARK, border: "none", padding: "12px 20px", borderRadius: 10, fontWeight: "bold", cursor: "pointer" }}>Search</button>
+      <section className="hero">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="eyebrow-dot"></span> MALAWI-WIDE SERVICE DIRECTORY</p>
+          <h1><span className="hero-title-line">Find the right hands</span><em className="hero-title-line">for the job.</em></h1>
+          <p className="hero-description">From a broken phone to a leaking tap, find local service providers and contact them directly.</p>
+          <div className="hero-actions"><a className="button button-orange" href="#services">Explore services <Icon name="down" /></a><a className="text-link" href="#how-it-works">See how it works <Icon name="arrow" /></a></div>
+          <form className="hero-search" role="search" onSubmit={(event) => event.preventDefault()}>
+            <label className="search-field"><span>What do you need?</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Try plumbing or phone repair" /></label>
+            <label className="search-field district-field"><span>Your district</span><select value={location} onChange={(event) => setLocation(event.target.value)}>{DISTRICTS.map((district) => <option key={district} value={district}>{district}</option>)}</select></label>
+            <button className="search-submit" type="submit"><span>Search</span><Icon name="search" /></button>
+          </form>
+          {isSearching && <p className="search-status" aria-live="polite">Showing {filteredServices.reduce((count, service) => count + service.techs.length, 0)} providers{search && <> for <b>{search}</b></>} in <b>{location}</b>. <button type="button" onClick={() => { setSearch(""); setLocation("All Malawi"); }}>Clear filters</button></p>}
+          <div className="hero-footnote"><span><b>28</b> districts to explore</span><i></i><span>Call or WhatsApp providers directly</span></div>
         </div>
-        {isSearching && <p style={{ fontSize: 14 }}>Showing results {search && <>for: <b>{search}</b> </>}in: <b>{location}</b> - <span onClick={() => { setSearch(""); setLocation("All Malawi"); }} style={{ textDecoration: "underline", cursor: "pointer" }}>Clear search</span></p>}
-        {!isSearching && <p style={{ fontSize: 13, opacity: 0.8 }}>Choose your district above - 28 districts</p>}
-      </div>
-
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: 20 }}>
-        <h2 style={{ fontSize: 28, marginBottom: 4 }}>{isSearching ? "Search Results" : "Popular Services"}</h2>
-        <p style={{ color: "#94A3B8", marginTop: 0 }}>FixIt Malawi is for all services. Tap a service below, then swipe technicians one at a time.</p>
-
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
-          {filteredServices.map((s) => (
-            <button key={s.name} onClick={() => { setOpen(s.name); setIdx((p) => ({ ...p, [s.name]: 0 })); }} style={{ flex: 1, minWidth: 140, background: open === s.name ? GOLD : DARK2, color: open === s.name ? DARK : "white", border: open === s.name ? `2px solid ${GOLD}` : "1px solid #334155", padding: "14px 10px", borderRadius: 14, cursor: "pointer" }}>
-              <b style={{ fontSize: 16, display: "block" }}>{s.name}</b>
-              <span style={{ fontSize: 12, opacity: 0.9 }}>{s.techs.length} Technicians</span>
-            </button>
-          ))}
+        <div className="hero-visual">
+          <div className="hero-image-wrap">
+            <img src="https://images.unsplash.com/photo-1721332150382-d4114ee27eff?auto=format&fit=crop&w=1500&q=85" alt="A person working on a laptop with a pen" fetchPriority="high" />
+            <div className="image-caption"><span className="caption-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.7 6.1L20 11l-6.3 1.9L12 19l-1.7-6.1L4 11l6.3-1.9L12 3Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" fill="currentColor"/></svg></span><span><b>Good work starts with the right person.</b><small>Find help for the jobs that keep life moving.</small></span></div>
+          </div>
+          <div className="hero-stamp" aria-hidden="true"><span>FIXIT</span><b>MW</b></div>
         </div>
+      </section>
 
-        {filteredServices.length === 0 && <p style={{ background: DARK2, padding: 20, borderRadius: 12, marginTop: 16 }}>No technician found for "{search}" in "{location}". Try another district or clear search.</p>}
-
-        {active && t && (
-          <div style={{ marginTop: 16, background: `linear-gradient(135deg, ${DARK2}, #1E293B)`, border: `1px solid #334155`, borderRadius: 20, padding: 24, color: "white", display: "flex", gap: 24, alignItems: "center" }}>
-            <div style={{ width: 90, height: 90, borderRadius: "50%", background: GOLD, color: DARK, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, fontWeight: "bold", flexShrink: 0 }}>{t.name[0]}</div>
-            <div style={{ flex: 1 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                <h3 style={{ margin: 0, fontSize: 28 }}>{t.name}</h3>
-                <span style={{ background: GOLD, color: DARK, padding: "4px 10px", borderRadius: 20, fontSize: 13, fontWeight: "bold" }}>⭐ {t.rating} / 5</span>
-                <span style={{ background: "rgba(255,255,255,0.15)", padding: "4px 10px", borderRadius: 20, fontSize: 13 }}>{active.name}</span>
+      <section className="services-section section-wrap" id="services">
+        <div className="section-heading-row"><div><p className="eyebrow">FIND YOUR SPECIALIST</p><h2>What needs fixing?</h2><p className="section-intro">Choose a service to browse providers and the work they do.</p></div><div className="section-index"><span>01</span><i></i><span>06</span></div></div>
+        {filteredServices.length ? <>
+          <div className="service-grid" role="group" aria-label="Choose a service">
+            {filteredServices.map((service) => <button key={service.name} className={active?.name === service.name ? "service-tile is-active" : "service-tile"} aria-pressed={active?.name === service.name} onClick={() => { setOpen(service.name); setIdx((previous) => ({ ...previous, [service.name]: 0 })); }}>
+              <span className="service-tile-top"><span className="service-icon"><ServiceIcon name={service.name} /></span><span className="tile-arrow"><Icon name="arrow" /></span></span><span className="service-tile-name">{service.name}</span><span className="service-tile-count">{service.techs.length} listed providers</span>
+            </button>)}
+          </div>
+          {active && t && <section className="provider-panel" aria-live="polite" aria-label={active.name + " providers"}>
+            <div className="provider-panel-head"><div><p className="eyebrow">A PROVIDER TO START WITH</p><span className="provider-category">{active.name}</span></div><span className="provider-count">{current + 1} <i>/</i> {active.techs.length}</span></div>
+            <div key={active.name + "-" + current} className="provider-card">
+              <div className="provider-monogram" aria-hidden="true">{t.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</div>
+              <div className="provider-details"><div className="provider-title-row"><h3>{t.name}</h3><span className="rating-chip"><Icon name="star" /> {t.rating} <small>/ 5 listed rating</small></span></div>
+                <p className="provider-area"><Icon name="pin" /> {t.area}</p><p className="provider-description">{t.desc}</p>
+                <div className="provider-actions"><a className="button button-dark" href={"tel:+265" + t.phone.slice(1)}>Call provider <Icon name="arrow" /></a><a className="button button-whatsapp" href={"https://wa.me/265" + t.phone.slice(1) + "?text=" + encodeURIComponent("Hi " + t.name + ", I found you on FixIt Malawi. I need " + active.name + " in " + t.area + ".")} target="_blank" rel="noreferrer">WhatsApp <Icon name="arrow" /></a></div>
               </div>
-              <p style={{ margin: "8px 0 0", fontSize: 16, color: "#CBD5E1" }}>📍 {t.area}</p>
-              <p style={{ margin: "10px 0", fontSize: 15, background: "rgba(255,255,255,0.1)", padding: "10px 12px", borderRadius: 10, display: "inline-block" }}>{t.desc}</p>
-              <p style={{ margin: "6px 0 14px", fontSize: 15 }}>📞 {t.phone}</p>
-              <div style={{ display: "flex", gap: 10 }}>
-                <a href={`tel:+265${t.phone.slice(1)}`} style={{ background: "white", color: DARK, padding: "12px 24px", borderRadius: 10, textDecoration: "none", fontWeight: "bold" }}>Call Now</a>
-                <a href={`https://wa.me/265${t.phone.slice(1)}?text=${encodeURIComponent(`Hi ${t.name}, I found you on FixIt Malawi. I need ${active.name} in ${t.area}.`)}`} target="_blank" style={{ background: "#25D366", color: "white", padding: "12px 24px", borderRadius: 10, textDecoration: "none", fontWeight: "bold" }}>WhatsApp</a>
-              </div>
+              <div className="provider-controls"><button type="button" aria-label="Previous provider" onClick={() => go(-1)}><Icon name="chevronLeft" /></button><button type="button" aria-label="Next provider" onClick={() => go(1)}><Icon name="chevronRight" /></button></div>
             </div>
-            <div style={{ textAlign: "center", flexShrink: 0 }}>
-              <b style={{ fontSize: 14 }}>{current + 1} of {active.techs.length}</b>
-              <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
-                <button onClick={() => go(-1)} style={{ background: "white", color: DARK, border: "none", width: 44, height: 44, borderRadius: "50%", cursor: "pointer", fontSize: 18, fontWeight: "bold" }}>◀</button>
-                <button onClick={() => go(1)} style={{ background: GOLD, color: DARK, border: "none", width: 44, height: 44, borderRadius: "50%", cursor: "pointer", fontSize: 18, fontWeight: "bold" }}>▶</button>
-              </div>
-              <p style={{ fontSize: 12, marginTop: 8, opacity: 0.8 }}>Tap ▶ for next<br />technician</p>
-            </div>
-          </div>
-        )}
+            <div className="provider-pager" aria-label="Select a provider">{active.techs.map((person, index) => <button key={person.phone} type="button" className={index === current ? "pager-name is-current" : "pager-name"} aria-pressed={index === current} onClick={() => setIdx((previous) => ({ ...previous, [active.name]: index }))}>{person.name}</button>)}</div>
+          </section>}
+        </> : <div className="empty-state"><span className="empty-mark"><Icon name="search" /></span><h3>No providers match those filters yet.</h3><p>Try another service or district, or clear your search to see all listings.</p><button className="button button-dark" type="button" onClick={() => { setSearch(""); setLocation("All Malawi"); }}>Clear search</button></div>}
+      </section>
 
-        {active && (
-          <div style={{ display: "flex", gap: 6, justifyContent: "center", marginTop: 12, flexWrap: "wrap" }}>
-            {active.techs.map((person, i) => (
-              <span key={person.phone} onClick={() => setIdx((p) => ({ ...p, [active.name]: i }))} style={{ padding: "6px 10px", borderRadius: 20, background: i === current ? GOLD : DARK2, color: i === current ? DARK : "white", fontSize: 12, cursor: "pointer", border: "1px solid #334155" }}>{person.name.split(" ")[0]}</span>
-            ))}
-          </div>
-        )}
+      <section className="why-section" id="why-fixit"><div className="why-inner section-wrap">
+        <div className="why-copy"><p className="eyebrow eyebrow-light">WHY FIXIT MALAWI</p><h2>Local skills.<br /><em>Easier to find.</em></h2><p>FixIt Malawi brings everyday repair services together in one place. Search by service and district, compare provider details, then choose who to contact.</p><a className="light-link" href="#services">Browse the directory <Icon name="arrow" /></a></div>
+        <div className="why-points"><article><span className="point-number">01</span><div><h3>Search by district</h3><p>Explore listings across Malawi's 28 districts.</p></div></article><article><span className="point-number">02</span><div><h3>Compare at your pace</h3><p>Review provider areas and listed services before you reach out.</p></div></article><article><span className="point-number">03</span><div><h3>Contact directly</h3><p>Speak with providers by phone or WhatsApp to agree the details.</p></div></article></div>
+      </div></section>
 
-        <h2 style={{ marginTop: 32, fontSize: 26 }}>How It Works</h2>
-        <div style={{ display: "flex", gap: 12 }}>
-          <div style={{ flex: 1, background: DARK2, padding: 18, borderRadius: 16, border: "1px solid #334155" }}><b style={{ fontSize: 17 }}>1. Search</b><p style={{ color: "#94A3B8", fontSize: 14 }}>Choose your district, find a technician near you</p></div>
-          <div style={{ flex: 1, background: DARK2, padding: 18, borderRadius: 16, border: "1px solid #334155" }}><b style={{ fontSize: 17 }}>2. Compare</b><p style={{ color: "#94A3B8", fontSize: 14 }}>Swipe one by one, check ratings</p></div>
-          <div style={{ flex: 1, background: DARK2, padding: 18, borderRadius: 16, border: "1px solid #334155" }}><b style={{ fontSize: 17 }}>3. Contact</b><p style={{ color: "#94A3B8", fontSize: 14 }}>Call or WhatsApp directly</p></div>
-        </div>
+      <section className="process-section section-wrap" id="how-it-works">
+        <div className="section-heading-row"><div><p className="eyebrow">A SIMPLE WAY TO GET STARTED</p><h2>From search to solution.</h2></div><p className="section-intro process-intro">You choose the provider and arrange the work directly with them.</p></div>
+        <div className="process-grid"><article><span className="process-no">01</span><span className="process-symbol"><Icon name="search" /></span><h3>Find a service</h3><p>Choose the work you need and select your district.</p></article><article><span className="process-no">02</span><span className="process-symbol"><Icon name="compare" /></span><h3>Review providers</h3><p>Browse provider details, service areas and contact options.</p></article><article><span className="process-no">03</span><span className="process-symbol"><Icon name="arrow" /></span><h3>Get in touch</h3><p>Call or WhatsApp to discuss the job, timing and price.</p></article></div>
+      </section>
 
-        <div style={{ background: DARK2, border: "1px solid #334155", color: "white", padding: 16, borderRadius: 14, textAlign: "center", marginTop: 26 }}>
-          <h3 style={{ margin: 0, fontSize: 18 }}>Are you a technician?</h3>
-          <p style={{ margin: "6px 0", fontSize: 14, color: "#CBD5E1" }}>Join FixIt Malawi and get more customers. Call / WhatsApp: <b>{myPhone}</b></p>
-          <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
-            <a href={`tel:+265881417950`} style={{ background: "white", color: DARK, padding: "8px 16px", borderRadius: 8, textDecoration: "none", fontWeight: "bold", fontSize: 14 }}>Call {myPhone}</a>
-            <a href={`https://wa.me/265881417950?text=${encodeURIComponent("Hi FixIt Malawi, I want to join as a technician.")}`} target="_blank" style={{ background: "#25D366", color: "white", padding: "8px 16px", borderRadius: 8, textDecoration: "none", fontWeight: "bold", fontSize: 14 }}>WhatsApp to Join</a>
-          </div>
-        </div>
-      </div>
+      <section className="join-section" id="join-provider"><div className="join-inner section-wrap">
+        <div><p className="eyebrow">FOR MALAWI'S SERVICE PROFESSIONALS</p><h2>Good at what you do?<br /><em>Let people find you.</em></h2></div>
+        <div className="join-copy"><p>Contact the FixIt Malawi owner to ask about joining the service directory.</p><div className="join-actions"><a className="button button-dark" href={"tel:+265" + myPhone.slice(1)}>Call the owner <Icon name="arrow" /></a><a className="button button-outline" href={"https://wa.me/265" + myPhone.slice(1) + "?text=" + encodeURIComponent("Hi FixIt Malawi, I am a service provider and would like to join the directory.")} target="_blank" rel="noreferrer">WhatsApp <Icon name="arrow" /></a><a className="button button-outline" href="mailto:dajohjonahdavie@gmail.com?subject=Join%20FixIt%20Malawi%20as%20a%20provider">Email the owner <Icon name="arrow" /></a></div><p className="owner-email">dajohjonahdavie@gmail.com</p></div>
+      </div></section>
 
-      {/* THE DARK BOX YOU LIKED - FOOTER */}
-      <footer style={{ background: DARK, borderTop: "1px solid #1E293B", padding: "28px 20px", textAlign: "center", marginTop: 10 }}>
-        <h3 style={{ margin: 0, fontSize: 20, color: "white" }}>FixIt Malawi - Blantyre</h3>
-        <p style={{ margin: "10px 0 0", fontSize: 14, color: "#CBD5E1" }}>WhatsApp: +265 881417950 • Mon-Sat 7am - 6pm • Emergency: 24/7</p>
-        <p style={{ margin: "10px 0 0", fontSize: 13, color: "#64748B" }}>© 2026 FixIt Malawi. Built in Blantyre.</p>
-      </footer>
+      <section className="feedback-section section-wrap"><div className="feedback-copy"><p className="eyebrow">CUSTOMER FEEDBACK</p><h2>Your experience matters.</h2><p>Had a problem with a provider? Tell the FixIt Malawi owner what happened, including the provider's name and your district. Your message will be reviewed privately.</p></div><div className="feedback-actions"><a className="button button-dark" href={"https://wa.me/265" + myPhone.slice(1) + "?text=" + encodeURIComponent("Hi FixIt Malawi, I would like to report a problem with a service provider. Provider name: ___. District: ___. What happened: ___.")} target="_blank" rel="noreferrer">Send feedback on WhatsApp <Icon name="arrow" /></a><a className="text-link" href="mailto:dajohjonahdavie@gmail.com?subject=FixIt%20Malawi%20customer%20feedback">Email the owner <Icon name="arrow" /></a></div></section>
+
+      <section className="faq-section section-wrap" id="faq"><div className="faq-heading"><p className="eyebrow">GOOD TO KNOW</p><h2>Frequently asked<br /><em>questions.</em></h2><p>Quick answers before you get started.</p></div><div className="faq-list">
+        <details><summary>How do I book a service?<span><Icon name="plus" /></span></summary><p>Call or WhatsApp a provider from their listing. Discuss the job, price and timing directly before agreeing to the work.</p></details>
+        <details><summary>Does FixIt Malawi employ providers?<span><Icon name="plus" /></span></summary><p>No. FixIt Malawi is a directory that connects customers with independent providers. You and the provider agree on the work and price together.</p></details>
+        <details><summary>What if I have a problem with a provider?<span><Icon name="plus" /></span></summary><p>Use the WhatsApp or email feedback links above. Include the provider's name, your district and a clear description. Your message goes to the website owner for review.</p></details>
+        <details><summary>Does the website store my search or feedback?<span><Icon name="plus" /></span></summary><p>Search filters stay in your browser. Feedback is sent using WhatsApp or email, where your message is handled by that service. The site does not currently have accounts or an online booking form.</p></details>
+      </div></section>
+
+      <section className="privacy-bar section-wrap" id="privacy"><span className="privacy-icon"><Icon name="info" /></span><p><b>Privacy in brief.</b> Searching does not require an account. If you contact a provider or send feedback, your message and contact details are shared through the service you choose. Questions? <a href="mailto:dajohjonahdavie@gmail.com">Contact the owner.</a></p></section>
+
+      <footer className="site-footer"><div className="footer-main section-wrap">
+        <a className="brand brand-footer" href="#" aria-label="FixIt Malawi home"><span className="brand-mark"><ServiceMark /></span><span>FixIt <b>Malawi</b></span></a><p>Local services, easier to find.</p>
+        <nav aria-label="Footer navigation"><a href="#services">Services</a><a href="#why-fixit">Why FixIt</a><a href="#how-it-works">How it works</a><a href="#faq">FAQs</a><a href="#privacy">Privacy</a></nav>
+        <div className="footer-contact"><a href={"tel:+265" + myPhone.slice(1)}>+265 881 417 950</a><a href="mailto:dajohjonahdavie@gmail.com">dajohjonahdavie@gmail.com</a></div>
+      </div><div className="footer-bottom section-wrap"><span>© {new Date().getFullYear()} FixIt Malawi</span><span>Independent providers. Direct contact.</span></div></footer>
     </main>
   );
 }
