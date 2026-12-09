@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="150" viewBox="0 0 520 150" role="img" aria-labelledby="title">
+  <title id="title">FixIt Malawi — Find the right hands for your job</title>
+  <g fill="#E9653B">
+    <path d="M57 8C27 8 8 30 8 57c0 36 49 85 49 85s49-49 49-85C106 30 87 8 57 8Z"/>
+  </g>
+  <circle cx="57" cy="56" r="20" fill="#fff"/>
+  <path d="m48 56 7 8 14-17" fill="none" stroke="#E9653B" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <text x="128" y="82" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="800" letter-spacing="-3">FixIt</text>
+  <text x="280" y="82" fill="#E9653B" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="800" letter-spacing="-3">Malawi</text>
+  <text x="131" y="119" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="22" font-style="italic">Find the right hands for your job</text>
+</svg>

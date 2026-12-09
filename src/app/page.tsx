@@ -46,10 +46,9 @@ function Icon({ name }: { name: "arrow" | "down" | "star" | "pin" | "search" | "
 }
 
 export default function Home() {
-  const [open, setOpen] = useState<string>("Phone Repair");
+  const [open, setOpen] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [location, setLocation] = useState("All Malawi");
-  const [idx, setIdx] = useState<Record<string, number>>({});
   const myPhone = "0881417950";
 
   const services = [
@@ -94,19 +93,12 @@ export default function Home() {
     return { ...s, techs };
   }).filter((s) => s.techs.length > 0);
 
-  const active = filteredServices.find((s) => s.name === open) || filteredServices[0];
-  const current = active ? Math.min(idx[active.name] || 0, active.techs.length - 1) : 0;
-  const t = active?.techs[current];
+  const active = filteredServices.find((s) => s.name === open);
   const isSearching = q !== "" || location !== "All Malawi";
-  const go = (dir: number) => {
-    if (!active) return;
-    setIdx((p) => ({ ...p, [active.name]: (((p[active.name] || 0) + dir) % active.techs.length + active.techs.length) % active.techs.length }));
-  };
-
   return (
     <main className="site-shell">
       <header className="topbar">
-        <a className="brand" href="#" aria-label="FixIt Malawi home"><span className="brand-mark"><ServiceMark /></span><span>FixIt <b>Malawi</b></span></a>
+        <a className="brand" href="#" aria-label="FixIt Malawi home"><img src="/fixit-malawi-logo-white.svg" alt="FixIt Malawi — Find the right hands for your job" /></a>
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="#services">Services</a><a href="#why-fixit">Why FixIt</a><a href="#how-it-works">How it works</a><a href="#faq">FAQs</a>
         </nav>
@@ -141,25 +133,21 @@ export default function Home() {
       </section>
 
       <section className="services-section section-wrap" id="services">
-        <div className="section-heading-row"><div><p className="eyebrow">FIND YOUR SPECIALIST</p><h2>What needs fixing?</h2><p className="section-intro">Choose a service to browse providers and the work they do.</p></div><div className="section-index"><span>01</span><i></i><span>06</span></div></div>
-        {filteredServices.length ? <>
+        <div className="section-heading-row"><div><h2>What needs fixing?</h2></div><div className="section-index"><span>01</span><i></i><span>06</span></div></div>
+        {filteredServices.length ? active ? <section className="provider-panel provider-results" aria-live="polite" aria-label={active.name + " providers"}>
+          <div className="provider-panel-head"><div><button type="button" className="all-services-link" onClick={() => setOpen(null)}>← All services</button><span className="provider-category">{active.name}</span></div><span className="provider-count">{active.techs.length} {active.techs.length === 1 ? "provider" : "providers"}</span></div>
+          <div className="provider-results-list">{active.techs.map((person) => <article className="provider-result-card" key={person.phone}>
+            <div className="provider-monogram" aria-hidden="true">{person.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</div>
+            <div className="provider-details"><div className="provider-title-row"><h3>{person.name}</h3><span className="rating-chip"><Icon name="star" /> {person.rating} <small>/ 5 listed rating</small></span></div>
+              <p className="provider-area"><Icon name="pin" /> {person.area}</p><p className="provider-description">{person.desc}</p>
+            </div><div className="provider-actions"><a className="button button-dark" href={"tel:+265" + person.phone.slice(1)}>Call provider <Icon name="arrow" /></a><a className="button button-whatsapp" href={"https://wa.me/265" + person.phone.slice(1) + "?text=" + encodeURIComponent("Hi " + person.name + ", I found you on FixIt Malawi. I need " + active.name + " in " + person.area + ".")} target="_blank" rel="noreferrer">WhatsApp <Icon name="arrow" /></a></div>
+          </article>)}</div>
+        </section> : <>
           <div className="service-grid" role="group" aria-label="Choose a service">
-            {filteredServices.map((service) => <button key={service.name} className={active?.name === service.name ? "service-tile is-active" : "service-tile"} aria-pressed={active?.name === service.name} onClick={() => { setOpen(service.name); setIdx((previous) => ({ ...previous, [service.name]: 0 })); }}>
+            {filteredServices.map((service) => <button key={service.name} className="service-tile" onClick={() => setOpen(service.name)}>
               <span className="service-tile-top"><span className="service-icon"><ServiceIcon name={service.name} /></span><span className="tile-arrow"><Icon name="arrow" /></span></span><span className="service-tile-name">{service.name}</span><span className="service-tile-count">{service.techs.length} listed providers</span>
             </button>)}
           </div>
-          {active && t && <section className="provider-panel" aria-live="polite" aria-label={active.name + " providers"}>
-            <div className="provider-panel-head"><div><p className="eyebrow">A PROVIDER TO START WITH</p><span className="provider-category">{active.name}</span></div><span className="provider-count">{current + 1} <i>/</i> {active.techs.length}</span></div>
-            <div key={active.name + "-" + current} className="provider-card">
-              <div className="provider-monogram" aria-hidden="true">{t.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</div>
-              <div className="provider-details"><div className="provider-title-row"><h3>{t.name}</h3><span className="rating-chip"><Icon name="star" /> {t.rating} <small>/ 5 listed rating</small></span></div>
-                <p className="provider-area"><Icon name="pin" /> {t.area}</p><p className="provider-description">{t.desc}</p>
-                <div className="provider-actions"><a className="button button-dark" href={"tel:+265" + t.phone.slice(1)}>Call provider <Icon name="arrow" /></a><a className="button button-whatsapp" href={"https://wa.me/265" + t.phone.slice(1) + "?text=" + encodeURIComponent("Hi " + t.name + ", I found you on FixIt Malawi. I need " + active.name + " in " + t.area + ".")} target="_blank" rel="noreferrer">WhatsApp <Icon name="arrow" /></a></div>
-              </div>
-              <div className="provider-controls"><button type="button" aria-label="Previous provider" onClick={() => go(-1)}><Icon name="chevronLeft" /></button><button type="button" aria-label="Next provider" onClick={() => go(1)}><Icon name="chevronRight" /></button></div>
-            </div>
-            <div className="provider-pager" aria-label="Select a provider">{active.techs.map((person, index) => <button key={person.phone} type="button" className={index === current ? "pager-name is-current" : "pager-name"} aria-pressed={index === current} onClick={() => setIdx((previous) => ({ ...previous, [active.name]: index }))}>{person.name}</button>)}</div>
-          </section>}
         </> : <div className="empty-state"><span className="empty-mark"><Icon name="search" /></span><h3>No providers match those filters yet.</h3><p>Try another service or district, or clear your search to see all listings.</p><button className="button button-dark" type="button" onClick={() => { setSearch(""); setLocation("All Malawi"); }}>Clear search</button></div>}
       </section>
 
@@ -190,7 +178,7 @@ export default function Home() {
       <section className="privacy-bar section-wrap" id="privacy"><span className="privacy-icon"><Icon name="info" /></span><p><b>Privacy in brief.</b> Searching does not require an account. If you contact a provider or send feedback, your message and contact details are shared through the service you choose. Questions? <a href="mailto:dajohjonahdavie@gmail.com">Contact the owner.</a></p></section>
 
       <footer className="site-footer"><div className="footer-main section-wrap">
-        <a className="brand brand-footer" href="#" aria-label="FixIt Malawi home"><span className="brand-mark"><ServiceMark /></span><span>FixIt <b>Malawi</b></span></a><p>Local services, easier to find.</p>
+        <a className="brand brand-footer" href="#" aria-label="FixIt Malawi home"><img src="/fixit-malawi-logo-white.svg" alt="FixIt Malawi — Find the right hands for your job" /></a>
         <nav aria-label="Footer navigation"><a href="#services">Services</a><a href="#why-fixit">Why FixIt</a><a href="#how-it-works">How it works</a><a href="#faq">FAQs</a><a href="#privacy">Privacy</a></nav>
         <div className="footer-contact"><a href={"tel:+265" + myPhone.slice(1)}>+265 881 417 950</a><a href="mailto:dajohjonahdavie@gmail.com">dajohjonahdavie@gmail.com</a></div>
       </div><div className="footer-bottom section-wrap"><span>© {new Date().getFullYear()} FixIt Malawi</span><span>Independent providers. Direct contact.</span></div></footer>
