@@ -78,9 +78,6 @@ export default function Home() {
       { name: "Clifton Mabeti", area: "Mzuzu", rating: "New", phone: "0881814944", desc: "Phone repair" },
     ]},
     { name: "Automotive & Transport", subtitle: "Car sales, spare parts, mechanics, car hire & logistics", techs: [
-      { name: "Shakil Latif", area: "Blantyre, Limbe", rating: "4.9", phone: "0885996666", desc: "Engine, Brakes, Service, Suspension" },
-      { name: "Kelvin Chisale", area: "Lilongwe, Biwi", rating: "4.7", phone: "0994455667", desc: "Diagnostics, Engine, Gearbox" },
-      { name: "Hope Nkhoma", area: "Kasungu, Kasungu Town", rating: "4.9", phone: "0994455670", desc: "Diagnostics, Service, Brakes" },
       { name: "Lameck Musayo", area: "Blantyre, Limbe", rating: "New", phone: "0999806014", desc: "Mechanic" },
       { name: "Prince Salijeni", area: "Blantyre, Limbe", rating: "New", phone: "0987235555", desc: "Mechanic" },
       { name: "Jimmy Malindi", area: "Blantyre, Limbe", rating: "New", phone: "0888749464", desc: "Mechanic" },
