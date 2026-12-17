@@ -74,11 +74,16 @@ export default function Home() {
       { name: "Victor Willy", area: "Blantyre, Limbe", rating: "4.9", phone: "0880992554", desc: "Screen, Battery, Charging Port, Software" },
       { name: "Rhodrick Benjamin", area: "Blantyre, Limbe", rating: "4.8", phone: "0882060741", desc: "Screen, Battery, Software, Unlock" },
       { name: "Mike Mitambo", area: "Blantyre, Limbe", rating: "4.6", phone: "0991234568", desc: "Screen, Software, Unlock" },
+      { name: "Kennedy Sanudi", area: "Mulanje, Chinakanaka", rating: "New", phone: "0881152768", desc: "Phone repair" },
+      { name: "Clifton Mabeti", area: "Mzuzu", rating: "New", phone: "0881814944", desc: "Phone repair" },
     ]},
     { name: "Automotive & Transport", subtitle: "Car sales, spare parts, mechanics, car hire & logistics", techs: [
       { name: "Shakil Latif", area: "Blantyre, Limbe", rating: "4.9", phone: "0885996666", desc: "Engine, Brakes, Service, Suspension" },
       { name: "Kelvin Chisale", area: "Lilongwe, Biwi", rating: "4.7", phone: "0994455667", desc: "Diagnostics, Engine, Gearbox" },
       { name: "Hope Nkhoma", area: "Kasungu, Kasungu Town", rating: "4.9", phone: "0994455670", desc: "Diagnostics, Service, Brakes" },
+      { name: "Lameck Musayo", area: "Blantyre, Limbe", rating: "New", phone: "0999806014", desc: "Mechanic" },
+      { name: "Prince Salijeni", area: "Blantyre, Limbe", rating: "New", phone: "0987235555", desc: "Mechanic" },
+      { name: "Jimmy Malindi", area: "Blantyre, Limbe", rating: "New", phone: "0888749464", desc: "Mechanic" },
     ]},
     { name: "Food & Agriculture", subtitle: "Restaurants, catering, groceries, farming & food processing", techs: [
       { name: "Khalaumba Tasty Foods", area: "Ginnery Corner", rating: "New", phone: "0880900900", calls: ["0880900900", "0993258904"], desc: "Tasty foods" },
