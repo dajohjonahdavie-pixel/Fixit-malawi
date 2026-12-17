@@ -85,7 +85,7 @@ export default function Home() {
     ]},
     { name: "Fashion & Beauty", subtitle: "Clothing, shoes, cosmetics, salons, barbers & tailoring", techs: [
       { name: "Beautiful Things by Cy", area: "Area 49, Lilongwe (we send nation-wide)", rating: "New", phone: "0886192420", desc: "Handbags and Shoes" },
-      { name: "Paul's Slippers Zone", area: "Online shop", rating: "New", phone: "0986857188", calls: ["0986857188", "0892324794"], whatsapp: "0997669251", desc: "Quality Slippers Online Shop - All Sizes & Different Brands (WhatsApp only: 0997669251)" },
+      { name: "Paul's Slippers Zone", area: "Online shop", rating: "New", phone: "0986857188", calls: ["0986857188", "0892324794"], whatsapp: "0997669251", desc: "Quality Slippers Online Shop" },
     ]},
     { name: "Professional & General Services", subtitle: "Tutoring, photography, design, printing, consultancy & events", techs: []},
     { name: "Construction & Home Services", subtitle: "Building, plumbing, electrical, painting, carpentry & furniture", techs: [
