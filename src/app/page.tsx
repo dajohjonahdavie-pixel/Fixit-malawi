@@ -45,11 +45,15 @@ function Icon({ name }: { name: "arrow" | "down" | "star" | "pin" | "search" | "
   return <svg className="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
-function ProviderDetail({ provider, category, onBack }: { provider: { name: string; area: string; rating: string; phone: string; desc: string }; category: string; onBack: () => void }) {
+type Provider = { name: string; area: string; rating: string; phone: string; whatsapp?: string; calls?: string[]; desc: string };
+
+function ProviderDetail({ provider, category, onBack }: { provider: Provider; category: string; onBack: () => void }) {
+  const callPhones = provider.calls || [provider.phone];
+  const whatsappPhone = provider.whatsapp || provider.phone;
   return <section className="provider-detail-page" aria-label={`${provider.name} profile`}>
     <button type="button" className="all-services-link provider-detail-back" onClick={onBack}>← Back to {category}</button>
     <div className="provider-detail-hero"><div className="provider-detail-avatar">{provider.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</div><div><span className="verified-badge">Verified provider</span><h2>{provider.name}</h2><p><Icon name="pin" /> {provider.area}</p><span className="rating-chip"><Icon name="star" /> {provider.rating} / 5</span></div></div>
-    <div className="provider-detail-actions"><a className="button button-dark" href={`tel:+265${provider.phone.slice(1)}`}>Call Now</a><a className="button button-whatsapp" href={`https://wa.me/265${provider.phone.slice(1)}?text=${encodeURIComponent(`Hi ${provider.name}, I found you on FixIt Malawi.`)}`} target="_blank" rel="noreferrer">WhatsApp</a><a className="button button-outline" href={`https://wa.me/265${provider.phone.slice(1)}?text=${encodeURIComponent(`Hi ${provider.name}, I would like to book ${category}.`)}`} target="_blank" rel="noreferrer">Book</a></div>
+    <div className="provider-detail-actions">{callPhones.map((phone) => <a key={phone} className="button button-dark" href={`tel:+265${phone.slice(1)}`}>Call {callPhones.length > 1 ? phone : "Now"}</a>)}<a className="button button-whatsapp" href={`https://wa.me/265${whatsappPhone.slice(1)}?text=${encodeURIComponent(`Hi ${provider.name}, I found you on FixIt Malawi.`)}`} target="_blank" rel="noreferrer">WhatsApp</a><a className="button button-outline" href={`https://wa.me/265${whatsappPhone.slice(1)}?text=${encodeURIComponent(`Hi ${provider.name}, I would like to book ${category}.`)}`} target="_blank" rel="noreferrer">Book</a></div>
     <section className="provider-detail-section"><p className="eyebrow">ABOUT THE PROVIDER</p><h3>What {provider.name.split(" ")[0]} does</h3><p>{provider.name.split(" ")[0]} provides {provider.desc.toLowerCase()} in {provider.area}. Contact directly to discuss your job and arrange a price.</p></section>
     <section className="provider-detail-bottom"><article className="provider-detail-section"><p className="eyebrow">CUSTOMER FEEDBACK</p><h3>Reviews</h3><p>No customer reviews yet.</p></article><article className="provider-detail-section"><p className="eyebrow">SERVICES</p><h3>Services & pricing</h3><p>{provider.desc}</p><small>Contact provider for prices.</small></article></section>
   </section>;
@@ -64,7 +68,7 @@ export default function Home() {
   const [favoritesReady, setFavoritesReady] = useState(false);
   const myPhone = "0881417950";
 
-  const services = [
+  const services: { name: string; subtitle: string; techs: Provider[] }[] = [
     { name: "Electronics & Technology", subtitle: "Phone repairs, computers, accessories, laptops & gadgets", techs: [
       { name: "Davie Jonah", area: "Blantyre, Limbe", rating: "5.0", phone: "0888771254", desc: "Screen, Battery, Charging Port, Software / Unlock" },
       { name: "Victor Willy", area: "Blantyre, Limbe", rating: "4.9", phone: "0880992554", desc: "Screen, Battery, Charging Port, Software" },
@@ -76,8 +80,13 @@ export default function Home() {
       { name: "Kelvin Chisale", area: "Lilongwe, Biwi", rating: "4.7", phone: "0994455667", desc: "Diagnostics, Engine, Gearbox" },
       { name: "Hope Nkhoma", area: "Kasungu, Kasungu Town", rating: "4.9", phone: "0994455670", desc: "Diagnostics, Service, Brakes" },
     ]},
-    { name: "Food & Agriculture", subtitle: "Restaurants, catering, groceries, farming & food processing", techs: []},
-    { name: "Fashion & Beauty", subtitle: "Clothing, shoes, cosmetics, salons, barbers & tailoring", techs: []},
+    { name: "Food & Agriculture", subtitle: "Restaurants, catering, groceries, farming & food processing", techs: [
+      { name: "Khalaumba Tasty Foods", area: "Ginnery Corner", rating: "New", phone: "0880900900", calls: ["0880900900", "0993258904"], desc: "Tasty foods" },
+    ]},
+    { name: "Fashion & Beauty", subtitle: "Clothing, shoes, cosmetics, salons, barbers & tailoring", techs: [
+      { name: "Beautiful Things by Cy", area: "Area 49, Lilongwe (we send nation-wide)", rating: "New", phone: "0886192420", desc: "Handbags and Shoes" },
+      { name: "Paul's Slippers Zone", area: "Online shop", rating: "New", phone: "0986857188", calls: ["0986857188", "0892324794"], whatsapp: "0997669251", desc: "Quality Slippers Online Shop - All Sizes & Different Brands (WhatsApp only: 0997669251)" },
+    ]},
     { name: "Professional & General Services", subtitle: "Tutoring, photography, design, printing, consultancy & events", techs: []},
     { name: "Construction & Home Services", subtitle: "Building, plumbing, electrical, painting, carpentry & furniture", techs: [
       { name: "Joseph Kaunda", area: "Blantyre, Soche", rating: "4.9", phone: "0881112233", desc: "House Wiring, Fittings, Power Backup" },
@@ -169,12 +178,12 @@ export default function Home() {
         <div className="section-heading-row"><div><h2>What do you need?</h2><p className="section-intro">Tap a category to find trusted providers near you</p></div><div className="section-index"><span>01</span><i></i><span>06</span></div></div>
         {selected ? <ProviderDetail provider={selected} category={active?.name || "Services"} onBack={() => setSelectedProvider(null)} /> : active ? active.techs.length ? <section className="provider-panel provider-results" aria-live="polite" aria-label={active.name + " providers"}>
           <div className="provider-panel-head"><div><button type="button" className="all-services-link" onClick={() => setOpen(null)}>← All services</button><span className="provider-category">{active.name}</span></div><span className="provider-count">{active.techs.length} {active.techs.length === 1 ? "provider" : "providers"}</span></div>
-          <div className="provider-results-list">{active.techs.map((person) => <article className="provider-result-card provider-list-button" key={person.phone} role="button" tabIndex={0} onClick={(event) => { if ((event.target as HTMLElement).closest("a, button")) return; setSelectedProvider(person.phone); }} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") setSelectedProvider(person.phone); }}>
+          <div className="provider-results-list">{active.techs.map((person) => { const callPhones = person.calls || [person.phone]; const whatsappPhone = person.whatsapp || person.phone; return <article className="provider-result-card provider-list-button" key={person.phone} role="button" tabIndex={0} onClick={(event) => { if ((event.target as HTMLElement).closest("a, button")) return; setSelectedProvider(person.phone); }} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") setSelectedProvider(person.phone); }}>
             <div className="provider-monogram" aria-hidden="true">{person.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</div>
             <div className="provider-details"><div className="provider-title-row"><h3>{person.name}</h3><span className="rating-chip"><Icon name="star" /> {person.rating} <small>/ 5 listed rating</small></span></div>
               <p className="provider-area"><Icon name="pin" /> {person.area}</p><p className="provider-description">{person.desc}</p>
-            </div><div className="provider-actions"><button className="favorite-button" type="button" aria-pressed={favorites.includes(person.phone)} aria-label={favorites.includes(person.phone) ? `Remove ${person.name} from favorites` : `Add ${person.name} to favorites`} onClick={() => toggleFavorite(person.phone)}>{favorites.includes(person.phone) ? "♥ Saved" : "♡ Save"}</button><a className="button button-dark" href={"tel:+265" + person.phone.slice(1)}>Call provider <Icon name="arrow" /></a><a className="button button-whatsapp" href={"https://wa.me/265" + person.phone.slice(1) + "?text=" + encodeURIComponent("Hi " + person.name + ", I found you on FixIt Malawi. I need " + active.name + " in " + person.area + ".")} target="_blank" rel="noreferrer">WhatsApp <Icon name="arrow" /></a></div>
-          </article>)}</div>
+            </div><div className="provider-actions"><button className="favorite-button" type="button" aria-pressed={favorites.includes(person.phone)} aria-label={favorites.includes(person.phone) ? `Remove ${person.name} from favorites` : `Add ${person.name} to favorites`} onClick={() => toggleFavorite(person.phone)}>{favorites.includes(person.phone) ? "♥ Saved" : "♡ Save"}</button>{callPhones.map((phone) => <a key={phone} className="button button-dark" href={"tel:+265" + phone.slice(1)}>Call {callPhones.length > 1 ? phone : "provider"} <Icon name="arrow" /></a>)}<a className="button button-whatsapp" href={"https://wa.me/265" + whatsappPhone.slice(1) + "?text=" + encodeURIComponent("Hi " + person.name + ", I found you on FixIt Malawi. I need " + active.name + " in " + person.area + ".")} target="_blank" rel="noreferrer">WhatsApp <Icon name="arrow" /></a></div>
+          </article>; })}</div>
         </section> : <div className="empty-state"><span className="empty-mark"><Icon name="search" /></span><h3>No providers are listed in this category yet.</h3><p>Search all categories or check back as more providers join.</p><button className="button button-dark" type="button" onClick={() => setOpen(null)}>View all categories</button></div> : <>
           <div className="service-grid" role="group" aria-label="Choose a category">
             {services.map((service) => <button key={service.name} className="service-tile" onClick={() => setOpen(service.name)}>
