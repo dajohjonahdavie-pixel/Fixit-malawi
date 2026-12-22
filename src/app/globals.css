@@ -994,6 +994,43 @@ a { color: inherit; }
   .footer-contact { align-items: flex-start; }
 }
 
+/* Phone-only provider card layout */
+@media (max-width: 768px) {
+  .provider-result-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding: 14px !important;
+  }
+
+  .provider-details {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .provider-title-row { flex-wrap: nowrap !important; }
+
+  .rating-chip {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 11px !important;
+  }
+
+  .provider-actions {
+    width: 100% !important;
+    display: flex !important;
+    gap: 8px !important;
+    margin-top: 4px !important;
+  }
+
+  .provider-actions > * {
+    flex: 1 !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
