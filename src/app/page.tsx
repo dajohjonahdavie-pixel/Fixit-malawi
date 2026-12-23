@@ -47,6 +47,13 @@ function Icon({ name }: { name: "arrow" | "down" | "star" | "pin" | "search" | "
 
 type Provider = { name: string; area: string; rating: string; phone: string; whatsapp?: string; calls?: string[]; desc: string };
 
+function providerCardDescription(provider: Provider) {
+  if (provider.name === "Bright Koneliwa" || provider.name === "Eagle Eye Shots") {
+    return provider.desc.replace(/Calls:\s*0\d{9},?\s*/g, "");
+  }
+  return provider.desc;
+}
+
 function ProviderDetail({ provider, category, onBack }: { provider: Provider; category: string; onBack: () => void }) {
   const callPhones = provider.calls || [provider.phone];
   const whatsappPhone = provider.whatsapp || provider.phone;
@@ -189,7 +196,7 @@ export default function Home() {
           <div className="provider-results-list">{active.techs.map((person) => { const whatsappPhone = person.whatsapp || person.phone; return <article className="provider-result-card provider-list-button" key={person.phone} role="button" tabIndex={0} onClick={(event) => { if ((event.target as HTMLElement).closest("a, button")) return; setSelectedProvider(person.phone); }} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") setSelectedProvider(person.phone); }}>
             <div className="provider-monogram" aria-hidden="true">{person.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</div>
             <div className="provider-details"><div className="provider-title-row"><h3>{person.name}</h3><span className="rating-chip"><Icon name="star" /> {person.rating} <small>/ 5 listed rating</small></span></div>
-              <p className="provider-area"><Icon name="pin" /> {person.area}</p><p className="provider-description">{person.desc}</p>
+              <p className="provider-area"><Icon name="pin" /> {person.area}</p><p className="provider-description">{providerCardDescription(person)}</p>
             </div><div className="provider-actions"><button className="favorite-button" type="button" aria-pressed={favorites.includes(person.phone)} aria-label={favorites.includes(person.phone) ? `Remove ${person.name} from favorites` : `Add ${person.name} to favorites`} onClick={() => toggleFavorite(person.phone)}>{favorites.includes(person.phone) ? "♥ Saved" : "♡ Save"}</button><a className="button button-dark" href={"tel:+265" + person.phone.slice(1)}>Call provider <Icon name="arrow" /></a><a className="button button-whatsapp" href={"https://wa.me/265" + whatsappPhone.slice(1) + "?text=" + encodeURIComponent("Hi " + person.name + ", I found you on FixIt Malawi. I need " + active.name + " in " + person.area + ".")} target="_blank" rel="noreferrer">WhatsApp <Icon name="arrow" /></a></div>
           </article>; })}</div>
         </section> : <div className="empty-state"><span className="empty-mark"><Icon name="search" /></span><h3>No providers are listed in this category yet.</h3><p>Search all categories or check back as more providers join.</p><button className="button button-dark" type="button" onClick={() => setOpen(null)}>View all categories</button></div> : <>
@@ -205,7 +212,7 @@ export default function Home() {
         <div className="section-heading-row"><div><p className="eyebrow">YOUR SHORTLIST</p><h2 id="favorites-heading">Favorite providers</h2><p className="section-intro">Save providers here to find them easily next time.</p></div></div>
         {favoriteProviders.length ? <div className="provider-results-list">{favoriteProviders.map((person) => <article className="provider-result-card favorite-card" key={person.phone}>
           <div className="provider-monogram" aria-hidden="true">{person.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</div>
-          <div className="provider-details"><div className="provider-title-row"><h3>{person.name}</h3><span className="provider-category">{person.category}</span></div><p className="provider-area"><Icon name="pin" /> {person.area}</p><p className="provider-description">{person.desc}</p></div>
+          <div className="provider-details"><div className="provider-title-row"><h3>{person.name}</h3><span className="provider-category">{person.category}</span></div><p className="provider-area"><Icon name="pin" /> {person.area}</p><p className="provider-description">{providerCardDescription(person)}</p></div>
           <div className="provider-actions"><button className="favorite-button is-saved" type="button" onClick={() => toggleFavorite(person.phone)} aria-label={`Remove ${person.name} from favorites`}>♥ Remove</button><a className="button button-dark" href={"tel:+265" + person.phone.slice(1)}>Call provider <Icon name="arrow" /></a></div>
         </article>)}</div> : <div className="favorites-empty"><span aria-hidden="true">♡</span><p>No favorites saved yet. Open a service and tap “Save” on a provider to add them here.</p><a className="text-link" href="#services">Browse services <Icon name="arrow" /></a></div>}
       </section>
