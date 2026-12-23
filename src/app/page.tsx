@@ -195,6 +195,7 @@ type Provider = {
   calls?: string[];
   desc: string;
 };
+type Review = { stars: number; text: string; date: string };
 function providerCardDescription(provider: Provider) {
   if (
     provider.name === "Bright Koneliwa" ||
@@ -208,11 +209,20 @@ function ProviderDetail({
   provider,
   category,
   onBack,
+  reviews,
+  onReview,
 }: {
   provider: Provider;
   category: string;
   onBack: () => void;
+  reviews: Review[];
+  onReview: (stars: number, text: string) => void;
 }) {
+  const [reviewStars, setReviewStars] = useState(5);
+  const [reviewText, setReviewText] = useState("");
+  const average = reviews.length
+    ? (reviews.reduce((sum, review) => sum + review.stars, 0) / reviews.length).toFixed(1)
+    : null;
   const callPhones = provider.calls || [provider.phone];
   const whatsappPhone = provider.whatsapp || provider.phone;
   return (
@@ -242,7 +252,7 @@ function ProviderDetail({
             <Icon name="pin" /> {provider.area}
           </p>
           <span className="rating-chip">
-            <Icon name="star" /> {provider.rating} / 5
+            <Icon name="star" /> {average ? `${average} (${reviews.length} reviews)` : "New - No reviews yet"}
           </span>
         </div>
       </div>
@@ -286,7 +296,14 @@ function ProviderDetail({
         <article className="provider-detail-section">
           <p className="eyebrow">CUSTOMER FEEDBACK</p>
           <h3>Reviews</h3>
-          <p>No customer reviews yet.</p>
+          {reviews.length ? reviews.map((review, index) => (
+            <p key={`${review.date}-${index}`}>⭐ {review.stars}/5 — {review.text}</p>
+          )) : <p>No customer reviews yet.</p>}
+          <form onSubmit={(event) => { event.preventDefault(); if (reviewText.trim()) { onReview(reviewStars, reviewText.trim()); setReviewText(""); } }}>
+            <label>Rate this provider <select value={reviewStars} onChange={(event) => setReviewStars(Number(event.target.value))}>{[5, 4, 3, 2, 1].map((stars) => <option key={stars} value={stars}>{stars} stars</option>)}</select></label>
+            <label>Your review <textarea maxLength={300} required value={reviewText} onChange={(event) => setReviewText(event.target.value)} /></label>
+            <button className="button button-outline" type="submit">Leave a review</button>
+          </form>
         </article>
         <article className="provider-detail-section">
           <p className="eyebrow">SERVICES</p>
@@ -305,6 +322,7 @@ export default function Home() {
   const [location, setLocation] = useState("All Malawi");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [favoritesReady, setFavoritesReady] = useState(false);
+  const [reviewsByProvider, setReviewsByProvider] = useState<Record<string, Review[]>>({});
   const myPhone = "0881417950";
   const services: {
     name: string;
@@ -463,6 +481,12 @@ export default function Home() {
         location === "All Malawi" ||
         t.area.toLowerCase().includes(location.toLowerCase());
       return matchQ && matchLoc;
+    }).sort((a, b) => {
+      const reviewsA = reviewsByProvider[a.phone] || [];
+      const reviewsB = reviewsByProvider[b.phone] || [];
+      const ratingA = reviewsA.length ? reviewsA.reduce((sum, review) => sum + review.stars, 0) / reviewsA.length : -1;
+      const ratingB = reviewsB.length ? reviewsB.reduce((sum, review) => sum + review.stars, 0) / reviewsB.length : -1;
+      return ratingB - ratingA;
     });
     return { ...s, techs };
   });
@@ -475,6 +499,19 @@ export default function Home() {
     }
     setFavoritesReady(true);
   }, []);
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("fixit-malawi-reviews");
+      if (saved) setReviewsByProvider(JSON.parse(saved));
+    } catch { /* Ignore unavailable or invalid browser storage. */ }
+  }, []);
+  const addReview = (phone: string, stars: number, text: string) => {
+    setReviewsByProvider((current) => {
+      const updated = { ...current, [phone]: [...(current[phone] || []), { stars, text, date: new Date().toISOString() }] };
+      try { window.localStorage.setItem("fixit-malawi-reviews", JSON.stringify(updated)); } catch { /* Keep the review for this visit. */ }
+      return updated;
+    });
+  };
   useEffect(() => {
     if (favoritesReady) {
       try {
@@ -679,6 +716,8 @@ export default function Home() {
             provider={selected}
             category={active?.name || "Services"}
             onBack={() => setSelectedProvider(null)}
+            reviews={reviewsByProvider[selected.phone] || []}
+            onReview={(stars, text) => addReview(selected.phone, stars, text)}
           />
         ) : active ? (
           active.techs.length ? (
@@ -733,8 +772,7 @@ export default function Home() {
                         <div className="provider-title-row">
                           <h3>{person.name}</h3>
                           <span className="rating-chip">
-                            <Icon name="star" /> {person.rating}{" "}
-                            <small>/ 5 listed rating</small>
+                            <Icon name="star" /> {reviewsByProvider[person.phone]?.length ? `${(reviewsByProvider[person.phone].reduce((sum, review) => sum + review.stars, 0) / reviewsByProvider[person.phone].length).toFixed(1)} ⭐ (${reviewsByProvider[person.phone].length} reviews)` : "New - No reviews yet"}
                           </span>
                         </div>
                         <p className="provider-area">
