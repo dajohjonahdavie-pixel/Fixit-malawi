@@ -371,27 +371,6 @@ export default function Home() {
       subtitle: "Car sales, spare parts, mechanics, car hire & logistics",
       techs: [
         {
-          name: "Shakil Latif",
-          area: "Blantyre, Limbe",
-          rating: "4.9",
-          phone: "0885996666",
-          desc: "Engine, Brakes, Service, Suspension",
-        },
-        {
-          name: "Kelvin Chisale",
-          area: "Lilongwe, Biwi",
-          rating: "4.7",
-          phone: "0994455667",
-          desc: "Diagnostics, Engine, Gearbox",
-        },
-        {
-          name: "Hope Nkhoma",
-          area: "Kasungu, Kasungu Town",
-          rating: "4.9",
-          phone: "0994455670",
-          desc: "Diagnostics, Service, Brakes",
-        },
-        {
           name: "Lameck Musayo",
           area: "Blantyre, Limbe",
           rating: "New",
@@ -467,85 +446,9 @@ export default function Home() {
       name: "Construction & Home Services",
       subtitle:
         "Building, plumbing, electrical, painting, carpentry & furniture",
-      techs: [
-        {
-          name: "Joseph Kaunda",
-          area: "Blantyre, Soche",
-          rating: "4.9",
-          phone: "0881112233",
-          desc: "House Wiring, Fittings, Power Backup",
-        },
-        {
-          name: "Blessings Mvula",
-          area: "Lilongwe, Area 47",
-          rating: "4.7",
-          phone: "0992223344",
-          desc: "Wiring, Sockets, Lights, DB Board",
-        },
-        {
-          name: "Sarah Mphatso",
-          area: "Ntcheu, Ntcheu Boma",
-          rating: "4.6",
-          phone: "0992233447",
-          desc: "Wiring, Lights, Sockets",
-        },
-        {
-          name: "Moses Nyirenda",
-          area: "Blantyre, Naperi",
-          rating: "4.8",
-          phone: "0887778899",
-          desc: "Leaking Pipes, Taps, Toilets, Tanks",
-        },
-        {
-          name: "Ruth Mphande",
-          area: "Lilongwe, Area 3",
-          rating: "4.7",
-          phone: "0998889900",
-          desc: "Bathroom, Kitchen, Water Tanks",
-        },
-        {
-          name: "Mercy Zgambo",
-          area: "Kasungu, Kasungu Town",
-          rating: "4.9",
-          phone: "0998899013",
-          desc: "Installation, Leaks, Tanks",
-        },
-        {
-          name: "Stanley Mkandawire",
-          area: "Blantyre, Chilomoni",
-          rating: "4.8",
-          phone: "0885566779",
-          desc: "Doors, Tables, Chairs, Wardrobes",
-        },
-        {
-          name: "Hope Banda",
-          area: "Kasungu, Kasungu Town",
-          rating: "4.9",
-          phone: "0996677893",
-          desc: "Kitchen Cabinets, Tables, Beds",
-        },
-      ],
+      techs: [],
     },
   ];
-  // Appliance repair is included in the requested home services category.
-  services
-    .find((service) => service.name === "Construction & Home Services")
-    ?.techs.push(
-      {
-        name: "Felix Mvula",
-        area: "Blantyre, Manja",
-        rating: "4.7",
-        phone: "0889900112",
-        desc: "Fridge, Freezer, Washing Machine",
-      },
-      {
-        name: "Esther Mvula",
-        area: "Ntcheu, Ntcheu Boma",
-        rating: "4.9",
-        phone: "0990011226",
-        desc: "Fridge, Cooker, TV",
-      },
-    );
   const q = search.toLowerCase().trim();
   const filteredServices = services.map((s) => {
     const techs = s.techs.filter((t) => {
