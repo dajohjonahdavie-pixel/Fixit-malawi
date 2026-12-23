@@ -60,17 +60,16 @@ export default function Home() {
       { name: "Rhodrick Benjamin", area: "Blantyre, Limbe", rating: "4.8", phone: "0882060741", desc: "Screen, Battery, Software, Unlock" },
       { name: "Mike Mitambo", area: "Blantyre, Limbe", rating: "4.6", phone: "0991234568", desc: "Screen, Software, Unlock" },
       { name: "Bright Koneliwa", area: "Blantyre, Bangwe", rating: "5.0", phone: "0980978818", desc: "Calls: 0890791410, Flashing, Unlock, Repair" },
+    ] },
     { name: "Electrical", techs: [] },
-
-   { name: "Plumbing", techs: [] },
-
-     { name: "Car Mechanic", techs: [] },
-
-    {: { name: "Appliance Repair", techs: [] },
-
-    { name: "Carpentry", techs: [] },{ name: "Photography", techs: [ { name: "Eagle Eye Shots", area: "Blantyre, Chigumula", rating: "5.0", phone: "0884798967", desc: "Calls: 0998491710, Photography, Videography" } ] },
+    { name: "Plumbing", techs: [] },
+    { name: "Car Mechanic", techs: [] },
+    { name: "Appliance Repair", techs: [] },
+    { name: "Carpentry", techs: [] },
+    { name: "Photography", techs: [
+      { name: "Eagle Eye Shots", area: "Blantyre, Chigumula", rating: "5.0", phone: "0884798967", desc: "Calls: 0998491710, Photography, Videography" },
+    ] },
   ];
-
   const q = search.toLowerCase().trim();
   const filteredServices = services.map((s) => {
     const techs = s.techs.filter((t) => {
