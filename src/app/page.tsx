@@ -17,12 +17,12 @@ function ServiceMark() {
 
 function ServiceIcon({ name }: { name: string }) {
   const icons: Record<string, JSX.Element> = {
-    "Phone Repair": <><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></>,
-    Electrical: <path d="m13 2-3 8h7l-6 12 2-9H6l7-11Z" />,
-    Plumbing: <path d="M12 22a7 7 0 0 0 7-7c0-3.5-4.5-9-6.1-11a1.2 1.2 0 0 0-1.8 0C9.5 6 5 11.5 5 15a7 7 0 0 0 7 7Z" />,
-    "Car Mechanic": <><path d="m5 17-1 3v1h16v-1l-1-3"/><path d="m5 17 1.5-6h11L19 17"/><path d="M7 11l1.5-4h7L17 11"/><path d="M4 17h16M7 20h.01M17 20h.01"/></>,
-    "Appliance Repair": <><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M15 6v1M15 14v2"/></>,
-    Carpentry: <><path d="m14 6 4 4"/><path d="m17 3 4 4-3 3-4-4 3-3Z"/><path d="m3 21 10-10"/><path d="m5 19 2 2"/></>,
+    "Electronics & Technology": <><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01M2 6h2m16 0h2"/></>,
+    "Automotive & Transport": <><path d="m5 17-1 3v1h16v-1l-1-3"/><path d="m5 17 1.5-6h11L19 17"/><path d="M7 11l1.5-4h7L17 11"/><path d="M4 17h16M7 20h.01M17 20h.01"/></>,
+    "Food & Agriculture": <><path d="M3 10h18l-2 10H5L3 10Z"/><path d="M5 10 7 4h10l2 6M8 14h.01M12 14h.01M16 14h.01"/></>,
+    "Fashion & Beauty": <><path d="M5 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM19 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM7 7l10 10M17 7 7 17M5 8l4 4m10-4-4 4"/></>,
+    "Construction & Home Services": <><path d="m14 6 4 4"/><path d="m17 3 4 4-3 3-4-4 3-3Z"/><path d="m3 21 10-10"/><path d="m5 19 2 2"/><path d="m4 10 6-6 4 4"/></>,
+    "Professional & General Services": <><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/></>,
   };
 
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="service-mark">{icons[name]}</svg>;
@@ -45,40 +45,84 @@ function Icon({ name }: { name: "arrow" | "down" | "star" | "pin" | "search" | "
   return <svg className="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
+type Provider = { name: string; area: string; rating: string; phone: string; whatsapp?: string; calls?: string[]; desc: string };
+
+function ProviderDetail({ provider, category, onBack }: { provider: Provider; category: string; onBack: () => void }) {
+  const callPhones = provider.calls || [provider.phone];
+  const whatsappPhone = provider.whatsapp || provider.phone;
+  return <section className="provider-detail-page" aria-label={`${provider.name} profile`}>
+    <button type="button" className="all-services-link provider-detail-back" onClick={onBack}>← Back to {category}</button>
+    <div className="provider-detail-hero"><div className="provider-detail-avatar">{provider.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</div><div><span className="verified-badge">Verified provider</span><h2>{provider.name}</h2><p><Icon name="pin" /> {provider.area}</p><span className="rating-chip"><Icon name="star" /> {provider.rating} / 5</span></div></div>
+    <div className="provider-detail-actions">{callPhones.map((phone) => <a key={phone} className="button button-dark" href={`tel:+265${phone.slice(1)}`}>Call {callPhones.length > 1 ? phone : "Now"}</a>)}<a className="button button-whatsapp" href={`https://wa.me/265${whatsappPhone.slice(1)}?text=${encodeURIComponent(`Hi ${provider.name}, I found you on FixIt Malawi.`)}`} target="_blank" rel="noreferrer">WhatsApp</a><a className="button button-outline" href={`https://wa.me/265${whatsappPhone.slice(1)}?text=${encodeURIComponent(`Hi ${provider.name}, I would like to book ${category}.`)}`} target="_blank" rel="noreferrer">Book</a></div>
+    <section className="provider-detail-section"><p className="eyebrow">ABOUT THE PROVIDER</p><h3>What {provider.name.split(" ")[0]} does</h3><p>{provider.name.split(" ")[0]} provides {provider.desc.toLowerCase()} in {provider.area}. Contact directly to discuss your job and arrange a price.</p></section>
+    <section className="provider-detail-bottom"><article className="provider-detail-section"><p className="eyebrow">CUSTOMER FEEDBACK</p><h3>Reviews</h3><p>No customer reviews yet.</p></article><article className="provider-detail-section"><p className="eyebrow">SERVICES</p><h3>Services & pricing</h3><p>{provider.desc}</p><small>Contact provider for prices.</small></article></section>
+  </section>;
+}
+
 export default function Home() {
   const [open, setOpen] = useState<string | null>(null);
+  const [selectedProvider, setSelectedProvider] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [location, setLocation] = useState("All Malawi");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [favoritesReady, setFavoritesReady] = useState(false);
   const myPhone = "0881417950";
 
-  const services = [
-    { name: "Phone Repair", techs: [
+  const services: { name: string; subtitle: string; techs: Provider[] }[] = [
+    { name: "Electronics & Technology", subtitle: "Phone repairs, computers, accessories, laptops & gadgets", techs: [
       { name: "Davie Jonah", area: "Blantyre, Limbe", rating: "5.0", phone: "0888771254", desc: "Screen, Battery, Charging Port, Software / Unlock" },
       { name: "Victor Willy", area: "Blantyre, Limbe", rating: "4.9", phone: "0880992554", desc: "Screen, Battery, Charging Port, Software" },
       { name: "Rhodrick Benjamin", area: "Blantyre, Limbe", rating: "4.8", phone: "0882060741", desc: "Screen, Battery, Software, Unlock" },
       { name: "Mike Mitambo", area: "Blantyre, Limbe", rating: "4.6", phone: "0991234568", desc: "Screen, Software, Unlock" },
-      { name: "Bright Koneliwa", area: "Blantyre, Bangwe", rating: "5.0", phone: "0980978818", desc: "Calls: 0890791410, Flashing, Unlock, Repair" },
-    ] },
-    { name: "Electrical", techs: [] },
-    { name: "Plumbing", techs: [] },
-    { name: "Car Mechanic", techs: [] },
-    { name: "Appliance Repair", techs: [] },
-    { name: "Carpentry", techs: [] },
-    { name: "Photography", techs: [
-      { name: "Eagle Eye Shots", area: "Blantyre, Chigumula", rating: "5.0", phone: "0884798967", desc: "Calls: 0998491710, Photography, Videography" },
-    ] },
+        { name: "Bright Koneliwa", area: "Blantyre, Bangwe", rating: "5.0", phone: "0980978818", desc: "Calls: 0890791410, Flashing, Unlock, Repair" },
+      { name: "Kennedy Sanudi", area: "Mulanje, Chinakanaka", rating: "New", phone: "0881152768", desc: "Phone repair" },
+      { name: "Clifton Mabeti", area: "Mzuzu", rating: "New", phone: "0881814944", desc: "Phone repair" },
+    ]},
+    { name: "Automotive & Transport", subtitle: "Car sales, spare parts, mechanics, car hire & logistics", techs: [
+      { name: "Shakil Latif", area: "Blantyre, Limbe", rating: "4.9", phone: "0885996666", desc: "Engine, Brakes, Service, Suspension" },
+      { name: "Kelvin Chisale", area: "Lilongwe, Biwi", rating: "4.7", phone: "0994455667", desc: "Diagnostics, Engine, Gearbox" },
+      { name: "Hope Nkhoma", area: "Kasungu, Kasungu Town", rating: "4.9", phone: "0994455670", desc: "Diagnostics, Service, Brakes" },
+      { name: "Lameck Musayo", area: "Blantyre, Limbe", rating: "New", phone: "0999806014", desc: "Mechanic" },
+      { name: "Prince Salijeni", area: "Blantyre, Limbe", rating: "New", phone: "0987235555", desc: "Mechanic" },
+      { name: "Jimmy Malindi", area: "Blantyre, Limbe", rating: "New", phone: "0888749464", desc: "Mechanic" },
+    ]},
+    { name: "Food & Agriculture", subtitle: "Restaurants, catering, groceries, farming & food processing", techs: [
+      { name: "Khalaumba Tasty Foods", area: "Ginnery Corner", rating: "New", phone: "0880900900", calls: ["0880900900", "0993258904"], desc: "Tasty foods" },
+    ]},
+    { name: "Fashion & Beauty", subtitle: "Clothing, shoes, cosmetics, salons, barbers & tailoring", techs: [
+      { name: "Beautiful Things by Cy", area: "Area 49, Lilongwe (we send nation-wide)", rating: "New", phone: "0886192420", desc: "Handbags and Shoes" },
+      { name: "Paul's Slippers Zone", area: "Online shop", rating: "New", phone: "0986857188", calls: ["0986857188", "0892324794"], whatsapp: "0997669251", desc: "Quality Slippers Online Shop" },
+    ]},
+    { name: "Professional & General Services", subtitle: "Tutoring, photography, design, printing, consultancy & events", techs: [
+        { name: "Eagle Eye Shots", area: "Blantyre, Chigumula", rating: "5.0", phone: "0884798967", desc: "Calls: 0998491710, Photography, Videography" },
+      ]},
+    { name: "Construction & Home Services", subtitle: "Building, plumbing, electrical, painting, carpentry & furniture", techs: [
+      { name: "Joseph Kaunda", area: "Blantyre, Soche", rating: "4.9", phone: "0881112233", desc: "House Wiring, Fittings, Power Backup" },
+      { name: "Blessings Mvula", area: "Lilongwe, Area 47", rating: "4.7", phone: "0992223344", desc: "Wiring, Sockets, Lights, DB Board" },
+      { name: "Sarah Mphatso", area: "Ntcheu, Ntcheu Boma", rating: "4.6", phone: "0992233447", desc: "Wiring, Lights, Sockets" },
+      { name: "Moses Nyirenda", area: "Blantyre, Naperi", rating: "4.8", phone: "0887778899", desc: "Leaking Pipes, Taps, Toilets, Tanks" },
+      { name: "Ruth Mphande", area: "Lilongwe, Area 3", rating: "4.7", phone: "0998889900", desc: "Bathroom, Kitchen, Water Tanks" },
+      { name: "Mercy Zgambo", area: "Kasungu, Kasungu Town", rating: "4.9", phone: "0998899013", desc: "Installation, Leaks, Tanks" },
+      { name: "Stanley Mkandawire", area: "Blantyre, Chilomoni", rating: "4.8", phone: "0885566779", desc: "Doors, Tables, Chairs, Wardrobes" },
+      { name: "Hope Banda", area: "Kasungu, Kasungu Town", rating: "4.9", phone: "0996677893", desc: "Kitchen Cabinets, Tables, Beds" },
+    ]},
   ];
+
+  // Appliance repair is included in the requested home services category.
+  services.find((service) => service.name === "Construction & Home Services")?.techs.push(
+    { name: "Felix Mvula", area: "Blantyre, Manja", rating: "4.7", phone: "0889900112", desc: "Fridge, Freezer, Washing Machine" },
+    { name: "Esther Mvula", area: "Ntcheu, Ntcheu Boma", rating: "4.9", phone: "0990011226", desc: "Fridge, Cooker, TV" },
+  );
+
   const q = search.toLowerCase().trim();
   const filteredServices = services.map((s) => {
     const techs = s.techs.filter((t) => {
-      const matchQ = !q || s.name.toLowerCase().includes(q) || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.area.toLowerCase().includes(q);
+      const matchQ = !q || s.name.toLowerCase().includes(q) || s.subtitle.toLowerCase().includes(q) || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.area.toLowerCase().includes(q);
       const matchLoc = location === "All Malawi" || t.area.toLowerCase().includes(location.toLowerCase());
       return matchQ && matchLoc;
     });
     return { ...s, techs };
-  }).filter((s) => s.techs.length > 0);
+  });
 
   useEffect(() => {
     try {
@@ -99,6 +143,7 @@ export default function Home() {
   const favoriteProviders = services.flatMap((service) => service.techs.map((person) => ({ ...person, category: service.name }))).filter((person) => favorites.includes(person.phone));
 
   const active = filteredServices.find((s) => s.name === open);
+  const selected = active?.techs.find((person) => person.phone === selectedProvider);
   const isSearching = q !== "" || location !== "All Malawi";
   return (
     <main className="site-shell">
@@ -138,22 +183,22 @@ export default function Home() {
       </section>
 
       <section className="services-section section-wrap" id="services">
-        <div className="section-heading-row"><div><h2>What needs fixing?</h2></div><div className="section-index"><span>01</span><i></i><span>06</span></div></div>
-        {filteredServices.length ? active ? <section className="provider-panel provider-results" aria-live="polite" aria-label={active.name + " providers"}>
+        <div className="section-heading-row"><div><h2>What do you need?</h2><p className="section-intro">Tap a category to find trusted providers near you</p></div><div className="section-index"><span>01</span><i></i><span>06</span></div></div>
+        {selected ? <ProviderDetail provider={selected} category={active?.name || "Services"} onBack={() => setSelectedProvider(null)} /> : active ? active.techs.length ? <section className="provider-panel provider-results" aria-live="polite" aria-label={active.name + " providers"}>
           <div className="provider-panel-head"><div><button type="button" className="all-services-link" onClick={() => setOpen(null)}>← All services</button><span className="provider-category">{active.name}</span></div><span className="provider-count">{active.techs.length} {active.techs.length === 1 ? "provider" : "providers"}</span></div>
-          <div className="provider-results-list">{active.techs.map((person) => <article className="provider-result-card" key={person.phone}>
+          <div className="provider-results-list">{active.techs.map((person) => { const whatsappPhone = person.whatsapp || person.phone; return <article className="provider-result-card provider-list-button" key={person.phone} role="button" tabIndex={0} onClick={(event) => { if ((event.target as HTMLElement).closest("a, button")) return; setSelectedProvider(person.phone); }} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") setSelectedProvider(person.phone); }}>
             <div className="provider-monogram" aria-hidden="true">{person.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</div>
             <div className="provider-details"><div className="provider-title-row"><h3>{person.name}</h3><span className="rating-chip"><Icon name="star" /> {person.rating} <small>/ 5 listed rating</small></span></div>
               <p className="provider-area"><Icon name="pin" /> {person.area}</p><p className="provider-description">{person.desc}</p>
-            </div><div className="provider-actions"><button className="favorite-button" type="button" aria-pressed={favorites.includes(person.phone)} aria-label={favorites.includes(person.phone) ? `Remove ${person.name} from favorites` : `Add ${person.name} to favorites`} onClick={() => toggleFavorite(person.phone)}>{favorites.includes(person.phone) ? "♥ Saved" : "♡ Save"}</button><a className="button button-dark" href={"tel:+265" + person.phone.slice(1)}>Call provider <Icon name="arrow" /></a><a className="button button-whatsapp" href={"https://wa.me/265" + person.phone.slice(1) + "?text=" + encodeURIComponent("Hi " + person.name + ", I found you on FixIt Malawi. I need " + active.name + " in " + person.area + ".")} target="_blank" rel="noreferrer">WhatsApp <Icon name="arrow" /></a></div>
-          </article>)}</div>
-        </section> : <>
-          <div className="service-grid" role="group" aria-label="Choose a service">
-            {filteredServices.map((service) => <button key={service.name} className="service-tile" onClick={() => setOpen(service.name)}>
-              <span className="service-tile-top"><span className="service-icon"><ServiceIcon name={service.name} /></span><span className="tile-arrow"><Icon name="arrow" /></span></span><span className="service-tile-name">{service.name}</span><span className="service-tile-count">{service.techs.length} listed providers</span>
+            </div><div className="provider-actions"><button className="favorite-button" type="button" aria-pressed={favorites.includes(person.phone)} aria-label={favorites.includes(person.phone) ? `Remove ${person.name} from favorites` : `Add ${person.name} to favorites`} onClick={() => toggleFavorite(person.phone)}>{favorites.includes(person.phone) ? "♥ Saved" : "♡ Save"}</button><a className="button button-dark" href={"tel:+265" + person.phone.slice(1)}>Call provider <Icon name="arrow" /></a><a className="button button-whatsapp" href={"https://wa.me/265" + whatsappPhone.slice(1) + "?text=" + encodeURIComponent("Hi " + person.name + ", I found you on FixIt Malawi. I need " + active.name + " in " + person.area + ".")} target="_blank" rel="noreferrer">WhatsApp <Icon name="arrow" /></a></div>
+          </article>; })}</div>
+        </section> : <div className="empty-state"><span className="empty-mark"><Icon name="search" /></span><h3>No providers are listed in this category yet.</h3><p>Search all categories or check back as more providers join.</p><button className="button button-dark" type="button" onClick={() => setOpen(null)}>View all categories</button></div> : <>
+          <div className="service-grid" role="group" aria-label="Choose a category">
+            {services.map((service) => <button key={service.name} className="service-tile" onClick={() => setOpen(service.name)}>
+              <span className="service-tile-top"><span className="service-icon"><ServiceIcon name={service.name} /></span><span className="tile-arrow"><Icon name="arrow" /></span></span><span className="service-tile-name">{service.name}</span><span className="service-tile-count">{service.subtitle}</span>
             </button>)}
           </div>
-        </> : <div className="empty-state"><span className="empty-mark"><Icon name="search" /></span><h3>No providers match those filters yet.</h3><p>Try another service or district, or clear your search to see all listings.</p><button className="button button-dark" type="button" onClick={() => { setSearch(""); setLocation("All Malawi"); }}>Clear search</button></div>}
+        </>}
       </section>
 
       <section className="favorites-section section-wrap" id="favorites" aria-labelledby="favorites-heading">
